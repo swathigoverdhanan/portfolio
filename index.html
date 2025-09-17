@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Grid with Filters</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .portfolio-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+    .filter-btn-group {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    .portfolio-item {
+      display: none; /* hidden by default */
+    }
+    .portfolio-item.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <h2 class="text-center mb-4">My Portfolio</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-btn-group mb-4">
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-primary active" onclick="filterSelection('all')">All</button>
+        <button type="button" class="btn btn-outline-primary" onclick="filterSelection('web')">Web Design</button>
+        <button type="button" class="btn btn-outline-primary" onclick="filterSelection('app')">Apps</button>
+        <button type="button" class="btn btn-outline-primary" onclick="filterSelection('graphic')">Graphics</button>
+      </div>
+    </div>
+
+   
+    <div class="row g-4">
+      <div class="col-md-4 portfolio-item web show">
+        <div class="card portfolio-card">
+          <img src="images/app image.jpg" class="card-img-top" alt="Project 1">
+          <div class="card-body">
+            <h5 class="card-title">Web Project 1</h5>
+            <p class="card-text">A modern responsive web design project.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-4 portfolio-item app show">
+        <div class="card portfolio-card">
+          <img src="images/web page.jpg" class="card-img-top" alt="Project 2">
+          <div class="card-body">
+            <h5 class="card-title">App Project 1</h5>
+            <p class="card-text">A mobile app with an intuitive interface.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 portfolio-item graphic show">
+        <div class="card portfolio-card">
+          <img src="images/web.jpg" class="card-img-top" alt="Project 3">
+          <div class="card-body">
+            <h5 class="card-title">Graphic Design 1</h5>
+            <p class="card-text">Creative branding and graphic design.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 portfolio-item web show">
+        <div class="card portfolio-card">
+          <img src="images/graphic design.jpg"card-img-top" alt="Project 4">
+          <div class="card-body">
+            <h5 class="card-title">Web Project 2</h5>
+            <p class="card-text">Another responsive web app project.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 portfolio-item app show">
+        <div class="card portfolio-card">
+          <img src="images/graphic.jpg" class="card-img-top" alt="Project 5">
+          <div class="card-body">
+            <h5 class="card-title">App Project 2</h5>
+            <p class="card-text">A cross-platform mobile application.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 portfolio-item graphic show">
+        <div class="card portfolio-card">
+          <img src="images/notebook.jpg" class="card-img-top" alt="Project 6">
+          <div class="card-body">
+            <h5 class="card-title">Graphic Design 2</h5>
+            <p class="card-text">A visually engaging poster design.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap + JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function filterSelection(category) {
+      let items = document.querySelectorAll(".portfolio-item");
+      let buttons = document.querySelectorAll(".filter-btn-group .btn");
+
+      buttons.forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      if (category === "all") category = "";
+
+      items.forEach(item => {
+        item.classList.remove("show");
+        if (item.className.indexOf(category) > -1 || category === "") {
+          item.classList.add("show");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
